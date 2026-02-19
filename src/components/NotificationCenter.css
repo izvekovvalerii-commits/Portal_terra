@@ -1,0 +1,186 @@
+.notification-wrapper {
+    position: relative;
+    margin-right: 8px;
+}
+
+.notification-btn {
+    background: none;
+    border: none;
+    font-size: 1.25rem;
+    cursor: pointer;
+    position: relative;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    transition: all 0.2s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--text-secondary);
+}
+
+.notification-btn:hover,
+.notification-btn.active {
+    background: rgba(128, 128, 128, 0.1);
+    color: var(--text-primary);
+}
+
+.notification-badge {
+    position: absolute;
+    top: 8px;
+    right: 8px;
+    width: 9px;
+    height: 9px;
+    background: #ef4444;
+    border-radius: 50%;
+    border: 1px solid var(--bg-background);
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
+}
+
+.notification-popover {
+    position: absolute;
+    top: 130%;
+    right: -60px;
+    width: 340px;
+    background: var(--bg-card);
+    border: 1px solid rgba(128, 128, 128, 0.15);
+    border-radius: 16px;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.15);
+    z-index: 1000;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    animation: slideDown 0.2s ease-out;
+    transform-origin: top right;
+}
+
+@keyframes slideDown {
+    from {
+        opacity: 0;
+        transform: translateY(-10px) scale(0.95);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+.notif-header {
+    padding: 14px 16px;
+    border-bottom: 1px solid rgba(128, 128, 128, 0.1);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: rgba(128, 128, 128, 0.02);
+}
+
+.notif-title {
+    font-weight: 600;
+    font-size: 0.95rem;
+    color: var(--text-primary);
+}
+
+.notif-clear {
+    font-size: 0.75rem;
+    color: var(--primary);
+    background: none;
+    border: none;
+    cursor: pointer;
+    font-weight: 500;
+    padding: 4px 8px;
+    border-radius: 6px;
+    transition: background 0.2s;
+}
+
+.notif-clear:hover {
+    background: rgba(34, 197, 94, 0.1);
+}
+
+.notif-list {
+    max-height: 400px;
+    overflow-y: auto;
+}
+
+.notif-item {
+    padding: 14px 16px;
+    border-bottom: 1px solid rgba(128, 128, 128, 0.05);
+    display: flex;
+    gap: 12px;
+    transition: background 0.2s;
+    cursor: default;
+}
+
+.notif-item:hover {
+    background: rgba(128, 128, 128, 0.03);
+}
+
+.notif-item.unread {
+    background: rgba(34, 197, 94, 0.04);
+}
+
+.notif-item.unread:hover {
+    background: rgba(34, 197, 94, 0.08);
+}
+
+.notif-icon {
+    font-size: 1.3rem;
+    padding-top: 2px;
+    min-width: 32px;
+}
+
+.notif-content {
+    flex: 1;
+}
+
+.notif-text {
+    font-size: 0.85rem;
+    color: var(--text-primary);
+    margin-bottom: 6px;
+    line-height: 1.4;
+}
+
+.notif-time {
+    font-size: 0.75rem;
+    color: var(--text-muted);
+}
+
+.notif-actions {
+    display: flex;
+    gap: 8px;
+    margin-top: 10px;
+}
+
+.notif-action-btn {
+    padding: 6px 12px;
+    border-radius: 8px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    cursor: pointer;
+    border: none;
+    transition: transform 0.1s, opacity 0.2s;
+}
+
+.notif-action-btn:active {
+    transform: scale(0.96);
+}
+
+.btn-primary {
+    background: var(--primary);
+    color: white;
+    box-shadow: 0 2px 6px rgba(34, 197, 94, 0.2);
+}
+
+.btn-primary:hover {
+    opacity: 0.9;
+}
+
+.btn-secondary {
+    background: var(--bg-background);
+    border: 1px solid rgba(128, 128, 128, 0.2);
+    color: var(--text-secondary);
+}
+
+.btn-secondary:hover {
+    background: rgba(128, 128, 128, 0.05);
+}

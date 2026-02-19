@@ -1,0 +1,378 @@
+.portal-card-content {
+    position: relative;
+    z-index: 1;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+}
+
+.portal-title {
+    font-size: 1.25rem;
+    font-weight: 700;
+    margin-bottom: var(--space-sm);
+    color: var(--text-primary);
+    color: var(--text-primary);
+    color: var(--text-primary);
+    transition: all 0.4s cubic-bezier(0.2, 0.8, 0.2, 1);
+    /* Snappy disappearing */
+    /* Super smooth */
+    letter-spacing: -0.02em;
+    line-height: 1.2;
+}
+
+.portal-card:hover .portal-title {
+    opacity: 0;
+    transform: translateY(-10px) scale(0.95);
+    transition: opacity 0.15s ease-out, transform 0.4s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.portal-description {
+    color: var(--text-secondary);
+    margin-bottom: var(--space-lg);
+    flex-grow: 1;
+    font-size: 0.95rem;
+    line-height: 1.7;
+    font-weight: 400;
+    transition: all 0.4s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.portal-card:hover .portal-description {
+    opacity: 0;
+    transform: translateY(10px);
+    transition: opacity 0.15s ease-out, transform 0.4s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+/* Premium arrow indicator */
+.portal-arrow {
+    position: absolute;
+    bottom: var(--space-lg);
+    right: var(--space-lg);
+    width: 48px;
+    height: 48px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: hsla(140, 90%, 58%, 0.1);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border-radius: 50%;
+    color: var(--text-muted);
+    transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1), background 0.3s ease, color 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+    border: 2px solid hsla(140, 90%, 58%, 0.2);
+}
+
+.portal-card:hover .portal-arrow {
+    background: var(--gradient-primary);
+    color: white;
+    transform: translateX(6px) rotate(5deg);
+    border-color: transparent;
+    box-shadow: 0 4px 16px hsla(140, 90%, 58%, 0.4);
+}
+
+/* Category Badge */
+.portal-card .badge {
+    align-self: flex-start;
+    margin-bottom: var(--space-md);
+}
+
+/* Accessibility - Minimalist focus */
+.portal-card:focus {
+    outline: 1px solid var(--primary);
+    outline-offset: 3px;
+}
+
+.portal-card:focus:not(:focus-visible) {
+    outline: none;
+}
+
+/* Preview Background */
+.portal-card-preview {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-size: contain;
+    background-position: center;
+    background-repeat: no-repeat;
+    opacity: 0;
+    opacity: 0;
+    transition: opacity 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+    pointer-events: none;
+    z-index: 0;
+    border-radius: var(--radius-lg);
+}
+
+.portal-card-preview::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 1;
+    /* Улучшенный градиент для читаемости текста на ярком фоне */
+    background: linear-gradient(to bottom,
+            rgba(0, 0, 0, 0.2) 0%,
+            rgba(0, 0, 0, 0.6) 100%);
+    opacity: 0;
+    transition: opacity 1s cubic-bezier(0.2, 0.8, 0.2, 1), transform 1s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.portal-card:hover .portal-card-preview {
+    opacity: 1;
+    /* Полная яркость */
+    transform: scale(1.05);
+    /* Легкий наезд камеры */
+    filter: saturate(1.2);
+    /* Сочнее цвета */
+}
+
+.portal-card:hover .portal-card-preview::after {
+    opacity: 1;
+    /* Включаем подложку только при наведении чтобы текст читался */
+}
+
+/* Favorite Button */
+.favorite-btn {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    background: rgba(255, 255, 255, 0.15);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    color: rgba(255, 255, 255, 0.7);
+    font-size: 1.1rem;
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    z-index: 10;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    backdrop-filter: blur(4px);
+    backdrop-filter: blur(4px);
+    padding: 0;
+    /* SVG auto-centers nicely */
+}
+
+.favorite-btn:hover {
+    background: rgba(255, 255, 255, 0.3);
+    transform: scale(1.1);
+    color: white;
+}
+
+.favorite-btn.active {
+    color: #FFD700;
+    background: rgba(0, 0, 0, 0.4);
+    border-color: #FFD700;
+    box-shadow: 0 0 12px rgba(255, 215, 0, 0.4);
+    transform: scale(1.1);
+    animation: starPop 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+@keyframes starPop {
+    0% {
+        transform: scale(0.8);
+    }
+
+    50% {
+        transform: scale(1.3);
+    }
+
+    100% {
+        transform: scale(1.1);
+    }
+}
+
+/* Folder Styles */
+.folder-preview-grid {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    width: 60px;
+    height: 60px;
+    background: rgba(255, 255, 255, 0.05);
+    /* Slight box */
+    border-radius: 12px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: 1fr 1fr;
+    gap: 4px;
+    padding: 4px;
+    pointer-events: none;
+    z-index: 2;
+}
+
+.folder-mini-icon {
+    width: 100%;
+    height: 100%;
+    border-radius: 4px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 10px;
+    overflow: hidden;
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.2);
+}
+
+.folder-mini-icon img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.folder-main-icon {
+    background: transparent !important;
+    font-size: 2.5rem !important;
+    padding: 0 !important;
+    display: flex !important;
+    align-items: center;
+    justify-content: center;
+    border: none !important;
+    box-shadow: none !important;
+}
+
+.folder-card .portal-title {
+    margin-top: 10px;
+}
+
+/* -- COMPACT MODE STYLES -- */
+.view-compact .portal-card {
+    min-height: 140px;
+    padding: 12px;
+    background: rgba(40, 44, 52, 0.6);
+}
+
+.view-compact .portal-title {
+    font-size: 0.9rem;
+    margin-bottom: 0;
+    text-align: center;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    width: 100%;
+}
+
+.view-compact .portal-description,
+.view-compact .badge,
+.view-compact .portal-arrow,
+.view-compact .portal-card-preview {
+    display: none !important;
+}
+
+.view-compact .portal-icon {
+    width: 48px;
+    height: 48px;
+    font-size: 24px;
+    margin-bottom: 8px;
+    flex-shrink: 0;
+}
+
+.view-compact .favorite-btn {
+    top: 4px;
+    right: 4px;
+    width: 24px;
+    height: 24px;
+    font-size: 0.8rem;
+}
+
+.view-compact .portal-card-content {
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+}
+
+/* -- LIST MODE STYLES -- */
+.view-list .portal-card {
+    min-height: 72px;
+    flex-direction: row;
+    align-items: center;
+    padding: 12px 20px;
+}
+
+.view-list .portal-card-content {
+    flex-direction: row;
+    align-items: center;
+    width: 100%;
+    gap: 24px;
+}
+
+.view-list .portal-icon {
+    margin-bottom: 0;
+    width: 40px;
+    height: 40px;
+    flex-shrink: 0;
+    font-size: 20px;
+}
+
+.view-list .portal-title {
+    margin-bottom: 0;
+    width: 220px;
+    font-size: 1.05rem;
+    flex-shrink: 0;
+}
+
+.view-list .portal-description {
+    margin-bottom: 0;
+    font-size: 0.9rem;
+    display: block;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    flex-grow: 1;
+    color: var(--text-secondary);
+    max-width: 400px;
+}
+
+.view-list .badge {
+    margin-bottom: 0;
+    margin-left: auto;
+    font-size: 0.75rem;
+    padding: 4px 10px;
+}
+
+.view-list .portal-arrow {
+    position: static;
+    width: 32px;
+    height: 32px;
+    background: transparent;
+    border: none;
+    transform: none;
+    margin-left: 10px;
+    border-radius: 8px;
+}
+
+.view-list .portal-arrow:hover {
+    background: rgba(255, 255, 255, 0.1);
+}
+
+.view-list .favorite-btn {
+    position: static;
+    margin-left: 10px;
+    background: transparent;
+    border: none;
+    width: 32px;
+    height: 32px;
+}
+
+.view-list .portal-card-preview {
+    display: none;
+    /* Hide background image in list for clarity */
+}
+
+/* Video Reveal Styles */
+.portal-card-preview-container {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    pointer-events: none;
+    z-index: 0;
+}
+
+/* Video styles removed */

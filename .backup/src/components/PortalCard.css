@@ -1,0 +1,104 @@
+.portal-card-content {
+    position: relative;
+    z-index: 1;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+}
+
+.portal-title {
+    font-size: 1.375rem;
+    font-weight: 600;
+    margin-bottom: var(--space-sm);
+    color: var(--text-primary);
+    transition: color var(--transition-base);
+    letter-spacing: -0.01em;
+}
+
+.portal-card:hover .portal-title {
+    color: var(--primary);
+}
+
+.portal-description {
+    color: var(--text-secondary);
+    margin-bottom: var(--space-lg);
+    flex-grow: 1;
+    font-size: 0.9375rem;
+    line-height: 1.65;
+    font-weight: 400;
+}
+
+/* Minimalist arrow indicator */
+.portal-arrow {
+    position: absolute;
+    bottom: var(--space-xl);
+    right: var(--space-xl);
+    width: 40px;
+    height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: transparent;
+    border-radius: 50%;
+    color: var(--text-muted);
+    transition: all var(--transition-base);
+    border: 1px solid hsla(140, 85%, 55%, 0.15);
+}
+
+.portal-card:hover .portal-arrow {
+    background: hsla(140, 85%, 55%, 0.1);
+    color: var(--primary);
+    transform: translateX(2px);
+    border-color: hsla(140, 85%, 55%, 0.3);
+}
+
+/* Category Badge */
+.portal-card .badge {
+    align-self: flex-start;
+    margin-bottom: var(--space-md);
+}
+
+/* Accessibility - Minimalist focus */
+.portal-card:focus {
+    outline: 1px solid var(--primary);
+    outline-offset: 3px;
+}
+
+.portal-card:focus:not(:focus-visible) {
+    outline: none;
+}
+
+/* Preview Background */
+.portal-card-preview {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-size: contain;
+    background-position: center;
+    background-repeat: no-repeat;
+    opacity: 0;
+    transition: opacity 600ms cubic-bezier(0.4, 0, 0.2, 1);
+    pointer-events: none;
+    z-index: 0;
+    border-radius: var(--radius-lg);
+}
+
+.portal-card:hover .portal-card-preview {
+    opacity: 0.6;
+}
+
+/* Add dark overlay on preview for better text readability */
+.portal-card-preview::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: linear-gradient(135deg,
+            hsla(150, 30%, 8%, 0.4) 0%,
+            hsla(150, 30%, 8%, 0.55) 100%);
+    z-index: 1;
+}

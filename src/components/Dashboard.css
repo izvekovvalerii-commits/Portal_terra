@@ -1,0 +1,719 @@
+/* Dashboard Container */
+.dashboard-container {
+    padding: 16px 0 24px;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
+    width: 100%;
+}
+
+@media (max-width: 1200px) {
+    .dashboard-container {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 768px) {
+    .dashboard-container {
+        grid-template-columns: 1fr;
+        padding: 12px 0;
+        gap: 12px;
+    }
+}
+
+/* --- Widget Base Card --- */
+.sortable-widget-wrapper {
+    position: relative;
+    height: 100%;
+}
+
+.sortable-widget-wrapper:hover {
+    z-index: 10;
+}
+
+.dashboard-card {
+    background: var(--bg-card);
+    border-radius: 20px;
+    padding: 16px;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.03);
+    border: 1px solid rgba(128, 128, 128, 0.08);
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    min-height: 160px;
+    transition: all 0.4s cubic-bezier(0.25, 1, 0.5, 1);
+    position: relative;
+    overflow: visible;
+}
+
+[data-theme='dark'] .dashboard-card {
+    background: rgba(30, 30, 35, 0.7);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border-color: rgba(255, 255, 255, 0.08);
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
+}
+
+.dashboard-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 16px 32px rgba(0, 0, 0, 0.08);
+    border-color: rgba(128, 128, 128, 0.15);
+}
+
+[data-theme='dark'] .dashboard-card:hover {
+    box-shadow: 0 16px 32px rgba(0, 0, 0, 0.4);
+    border-color: rgba(255, 255, 255, 0.15);
+}
+
+.widget-wide {
+    grid-column: span 2;
+}
+
+@media (max-width: 768px) {
+    .widget-wide {
+        grid-column: span 1;
+    }
+}
+
+/* --- Widget Controls (Overlay) --- */
+.widget-controls-overlay {
+    position: absolute;
+    top: -8px;
+    right: -8px;
+    display: flex;
+    gap: 6px;
+    opacity: 0;
+    transform: scale(0.9);
+    transition: all 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+    z-index: 20;
+}
+
+.sortable-widget-wrapper:hover .widget-controls-overlay {
+    opacity: 1;
+    transform: scale(1);
+}
+
+.widget-control-btn {
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    background: var(--bg-card);
+    color: var(--text-muted);
+    border: 1px solid rgba(128, 128, 128, 0.2);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 14px;
+    transition: all 0.2s;
+    padding: 0;
+}
+
+.widget-control-btn:hover {
+    transform: scale(1.1);
+    color: white;
+    z-index: 2;
+}
+
+[data-theme='dark'] .widget-control-btn {
+    background: #2a2a30;
+    border-color: rgba(255, 255, 255, 0.1);
+}
+
+.remove-btn:hover {
+    background: #ef4444;
+    border-color: #ef4444;
+    box-shadow: 0 4px 12px rgba(239, 68, 68, 0.3);
+}
+
+.resize-btn:hover {
+    background: #3b82f6;
+    border-color: #3b82f6;
+    box-shadow: 0 4px 12px rgba(59, 130, 246, 0.3);
+}
+
+.expand-btn:hover {
+    background: var(--primary);
+    border-color: var(--primary);
+    box-shadow: 0 4px 12px rgba(34, 197, 94, 0.3);
+    /* Just an example, ideally use var */
+}
+
+/* --- Headers --- */
+.dash-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 12px;
+}
+
+.dash-title-group {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.dash-icon-box {
+    width: 28px;
+    height: 28px;
+    border-radius: 8px;
+    background: rgba(var(--primary-rgb), 0.1);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1rem;
+    color: var(--primary);
+}
+
+.dash-title {
+    font-size: 0.95rem;
+    font-weight: 700;
+    color: var(--text-primary);
+    letter-spacing: -0.01em;
+}
+
+/* --- Quick Actions Widget --- */
+.quick-actions-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 8px;
+    flex: 1;
+}
+
+.quick-action-btn {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    background: rgba(128, 128, 128, 0.03);
+    border: 1px solid transparent;
+    border-radius: 12px;
+    padding: 10px 4px;
+    cursor: pointer;
+    transition: all 0.3s;
+    text-align: center;
+}
+
+.quick-action-btn:hover {
+    background: var(--bg-card);
+    border-color: var(--primary);
+    box-shadow: 0 4px 16px rgba(var(--primary-rgb), 0.1);
+    transform: translateY(-2px);
+}
+
+[data-theme='dark'] .quick-action-btn:hover {
+    box-shadow: 0 4px 16px rgba(34, 197, 94, 0.15);
+}
+
+.qa-icon {
+    font-size: 1.4rem;
+    transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.quick-action-btn:hover .qa-icon {
+    transform: scale(1.15) rotate(5deg);
+}
+
+.qa-label {
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: var(--text-secondary);
+    line-height: 1.1;
+}
+
+/* --- Activity Widget --- */
+.activity-widget-content {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+}
+
+.activity-metric {
+    margin-bottom: 12px;
+}
+
+.activity-value {
+    font-size: 2rem;
+    font-weight: 800;
+    line-height: 1;
+    background: linear-gradient(135deg, var(--primary) 0%, #3b82f6 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    letter-spacing: -0.03em;
+}
+
+.activity-sub {
+    font-size: 0.75rem;
+    color: var(--text-muted);
+    font-weight: 500;
+}
+
+.chart-container {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    height: 100%;
+    padding-bottom: 4px;
+}
+
+.chart-col {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+    width: 100%;
+}
+
+.chart-bar-bg {
+    width: 6px;
+    height: 60px;
+    background: rgba(128, 128, 128, 0.1);
+    border-radius: 4px;
+    position: relative;
+    overflow: hidden;
+}
+
+.chart-bar-fill {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    background: var(--primary);
+    border-radius: 4px;
+    transition: height 1s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.chart-bar-fill.accent {
+    background: #3b82f6;
+}
+
+.chart-day {
+    font-size: 0.65rem;
+    color: var(--text-muted);
+    font-weight: 600;
+}
+
+/* --- Services Status Widget --- */
+.services-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-top: auto;
+}
+
+.service-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 6px 10px;
+    background: rgba(128, 128, 128, 0.03);
+    border-radius: 10px;
+    transition: background 0.2s;
+}
+
+.service-item:hover {
+    background: rgba(128, 128, 128, 0.06);
+}
+
+.service-info {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.status-indicator {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    position: relative;
+}
+
+.status-indicator::after {
+    content: '';
+    position: absolute;
+    top: -2px;
+    left: -2px;
+    right: -2px;
+    bottom: -2px;
+    border-radius: 50%;
+    opacity: 0.4;
+    filter: blur(2px);
+    z-index: -1;
+}
+
+.status-ok {
+    background: #22c55e;
+}
+
+.status-ok::after {
+    background: #22c55e;
+}
+
+.status-warn {
+    background: #f59e0b;
+}
+
+.status-warn::after {
+    background: #f59e0b;
+}
+
+.status-err {
+    background: #ef4444;
+}
+
+.status-err::after {
+    background: #ef4444;
+}
+
+.service-name {
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--text-primary);
+}
+
+.service-meta {
+    font-size: 0.75rem;
+    color: var(--text-muted);
+    font-weight: 500;
+}
+
+/* --- News Widget --- */
+.news-widget-content {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    flex: 1;
+}
+
+.news-card {
+    display: flex;
+    gap: 10px;
+    align-items: flex-start;
+    padding-bottom: 8px;
+    border-bottom: 1px solid rgba(128, 128, 128, 0.1);
+}
+
+.news-card:last-child {
+    border-bottom: none;
+    padding-bottom: 0;
+}
+
+.news-date-box {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    min-width: 40px;
+    padding: 4px;
+    background: rgba(128, 128, 128, 0.05);
+    border-radius: 8px;
+}
+
+.nd-day {
+    font-size: 1rem;
+    font-weight: 700;
+    line-height: 1;
+    color: var(--text-primary);
+}
+
+.nd-month {
+    font-size: 0.6rem;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    font-weight: 600;
+}
+
+.news-body {
+    flex: 1;
+}
+
+.news-headline {
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--text-primary);
+    line-height: 1.3;
+    margin-bottom: 4px;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+.news-tag {
+    font-size: 0.65rem;
+    padding: 2px 6px;
+    border-radius: 6px;
+    background: rgba(59, 130, 246, 0.1);
+    color: #3b82f6;
+    font-weight: 600;
+    display: inline-block;
+}
+
+.news-tag.hot {
+    background: rgba(239, 68, 68, 0.1);
+    color: #ef4444;
+}
+
+.bottom-link-btn {
+    margin-top: auto;
+    background: none;
+    border: none;
+    color: var(--primary);
+    font-size: 0.8rem;
+    font-weight: 600;
+    cursor: pointer;
+    text-align: left;
+    padding: 0;
+    opacity: 0.8;
+    transition: opacity 0.2s;
+}
+
+.bottom-link-btn:hover {
+    opacity: 1;
+}
+
+/* --- Requests Widget --- */
+.req-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    flex: 1;
+    justify-content: center;
+}
+
+.req-item {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.req-header {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: var(--text-secondary);
+}
+
+.req-progress-bg {
+    height: 6px;
+    background: rgba(128, 128, 128, 0.1);
+    border-radius: 3px;
+    overflow: hidden;
+}
+
+.req-progress-fill {
+    height: 100%;
+    border-radius: 3px;
+    position: relative;
+    overflow: hidden;
+}
+
+.req-progress-fill::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    bottom: 0;
+    right: 0;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+    transform: translateX(-100%);
+    animation: shimmerBar 2s infinite;
+}
+
+@keyframes shimmerBar {
+    100% {
+        transform: translateX(100%);
+    }
+}
+
+/* --- Navigation Button (Minimalist) --- */
+.dashboard-toggle-wrapper {
+    display: flex;
+    justify-content: center;
+    margin: -12px 0 24px;
+    position: relative;
+    z-index: 5;
+    pointer-events: none;
+}
+
+.dash-toggle-btn {
+    pointer-events: auto;
+    margin: 40px auto 20px;
+    /* Опустил ниже (было 20px auto) */
+    padding: 14px 40px;
+    background: rgba(255, 255, 255, 0.03);
+    /* Почти прозрачный фон */
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    /* Еле заметная граница */
+    border-radius: 100px;
+    color: var(--text-primary);
+    font-size: 1.5rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.4s cubic-bezier(0.2, 0.8, 0.2, 1);
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    box-shadow: none;
+    /* Убрал тень в покое */
+    letter-spacing: 0.02em;
+    position: relative;
+    overflow: hidden;
+}
+
+.dash-toggle-btn:hover {
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.1), rgba(255, 255, 255, 0.05));
+    border-color: var(--primary);
+    transform: translateY(-2px) scale(1.02);
+    box-shadow: 0 10px 40px -10px rgba(var(--primary-rgb), 0.5);
+    color: var(--primary);
+    text-shadow: 0 0 20px rgba(var(--primary-rgb), 0.4);
+}
+
+.dash-toggle-btn:active {
+    transform: translateY(0) scale(0.98);
+}
+
+.dash-toggle-btn::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to right, transparent, rgba(255, 255, 255, 0.1), transparent);
+    transform: skewX(-20deg) translateX(-150%);
+    transition: transform 0.5s;
+    pointer-events: none;
+}
+
+.dash-toggle-btn:hover::before {
+    transform: skewX(-20deg) translateX(150%);
+    transition: transform 0.7s;
+}
+
+/* Dark mode specific tweaks if needed, but general styles should cover it */
+[data-theme='dark'] .dash-toggle-btn {
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.05), rgba(255, 255, 255, 0.02));
+    border-color: rgba(255, 255, 255, 0.1);
+}
+
+[data-theme='dark'] .dash-toggle-btn:hover {
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.15), rgba(255, 255, 255, 0.05));
+    color: white;
+}
+
+@keyframes bounceSmall {
+
+    0%,
+    20%,
+    50%,
+    80%,
+    100% {
+        transform: translateY(0);
+    }
+
+    40% {
+        transform: translateY(3px);
+    }
+
+    60% {
+        transform: translateY(1.5px);
+    }
+}
+
+/* Widget Modal Overlay */
+.widget-modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    pointer-events: auto;
+    /* Ensure clicks are captured */
+    background: rgba(0, 0, 0, 0.4);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    z-index: 10000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    animation: fadeIn 0.3s forwards;
+    padding: 20px;
+}
+
+[data-theme='dark'] .widget-modal-overlay {
+    background: rgba(0, 0, 0, 0.7);
+}
+
+.widget-modal-content {
+    width: 90%;
+    max-width: 900px;
+    height: 80vh;
+    background: var(--bg-card);
+    border-radius: 24px;
+    box-shadow: 0 40px 80px rgba(0, 0, 0, 0.3);
+    border: 1px solid rgba(128, 128, 128, 0.15);
+    position: relative;
+    overflow: hidden;
+    transform: scale(0.9);
+    animation: scaleIn 0.3s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    display: flex;
+    flex-direction: column;
+}
+
+/* Ensure the widget content fills the modal and doesn't look weird */
+.widget-modal-content .dashboard-card {
+    height: 100% !important;
+    border: none;
+    box-shadow: none;
+    background: transparent;
+    padding: 32px;
+    /* Bigger padding for full screen */
+}
+
+/* Adjust internal elements sizes for expanded mode if possible */
+.widget-modal-content .quick-actions-grid {
+    grid-template-columns: repeat(4, 1fr);
+    /* More columns */
+    gap: 20px;
+}
+
+@keyframes fadeIn {
+    to {
+        opacity: 1;
+    }
+}
+
+@keyframes scaleIn {
+    to {
+        transform: scale(1);
+    }
+}
+
+.widget-modal-close {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background: rgba(128, 128, 128, 0.1);
+    border: none;
+    color: var(--text-primary);
+    font-size: 1.2rem;
+    cursor: pointer;
+    z-index: 10;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s;
+}
+
+.widget-modal-close:hover {
+    background: rgba(239, 68, 68, 0.1);
+    color: #ef4444;
+}

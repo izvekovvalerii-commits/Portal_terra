@@ -1,0 +1,170 @@
+.tour-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 9000;
+    /* If no spotlight, we need background. Can use a separate element or js logic */
+    /* We'll use a pseudo element for full dimmer if needed, but spotlight handles it usually */
+}
+
+/* Fallback dimmer for centered steps */
+.tour-overlay::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.75);
+    opacity: 0;
+    transition: opacity 0.4s;
+    pointer-events: auto;
+}
+
+/* If there is a spotlight, we rely on its shadow, but we can also crossfade. 
+   Simplest: Always have background, and spotlight "cuts" it? 
+   No, box-shadow 9999px is the standard way. 
+*/
+
+.tour-spotlight {
+    position: absolute;
+    border-radius: 16px;
+    box-shadow: 0 0 0 9999px rgba(0, 0, 0, 0.75);
+    transition: all 0.4s cubic-bezier(0.25, 1, 0.5, 1);
+    pointer-events: none;
+    z-index: 1;
+
+    /* Active border */
+    outline: 2px solid var(--primary);
+    outline-offset: 4px;
+}
+
+/* If no spotlight is present (Welcome step), we render a full backdrop */
+.tour-overlay:not(:has(.tour-spotlight)) {
+    background: rgba(0, 0, 0, 0.75);
+    /* Modern browser support */
+}
+
+/* Fallback for older browsers: JS handles it, or we just accept transparent welcome */
+
+.tour-card {
+    position: absolute;
+    /* positioned by JS */
+    background: var(--bg-card);
+    width: 360px;
+    max-width: 90vw;
+    padding: 24px;
+    border-radius: 24px;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.4);
+    border: 1px solid rgba(128, 128, 128, 0.15);
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    z-index: 2;
+    transition: top 0.4s, left 0.4s;
+    /* Smooth movement */
+
+    animation: tourPop 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+[data-theme='dark'] .tour-card {
+    background: #1e1e24;
+    color: white;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+@keyframes tourPop {
+    from {
+        opacity: 0;
+        transform: scale(0.95) translateY(10px);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1) translateY(0);
+    }
+}
+
+.tour-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: -8px;
+}
+
+.tour-step-count {
+    font-size: 0.75rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    letter-spacing: 0.05em;
+}
+
+.tour-close-btn {
+    background: none;
+    border: none;
+    color: var(--text-muted);
+    font-size: 1.2rem;
+    cursor: pointer;
+    padding: 4px;
+    line-height: 1;
+}
+
+.tour-close-btn:hover {
+    color: var(--text-primary);
+}
+
+.tour-title {
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: var(--text-primary);
+    line-height: 1.2;
+}
+
+.tour-content {
+    font-size: 0.95rem;
+    line-height: 1.5;
+    color: var(--text-secondary);
+    white-space: pre-wrap;
+}
+
+.tour-footer {
+    display: flex;
+    justify-content: flex-end;
+    gap: 12px;
+    margin-top: 8px;
+}
+
+.tour-btn {
+    padding: 10px 20px;
+    border-radius: 12px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    cursor: pointer;
+    border: none;
+    transition: all 0.2s;
+}
+
+.tour-btn.secondary {
+    background: transparent;
+    color: var(--text-muted);
+}
+
+.tour-btn.secondary:hover {
+    color: var(--text-primary);
+    background: rgba(128, 128, 128, 0.1);
+}
+
+.tour-btn.primary {
+    background: var(--primary);
+    color: white;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+}
+
+.tour-btn.primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.3);
+    filter: brightness(1.1);
+}

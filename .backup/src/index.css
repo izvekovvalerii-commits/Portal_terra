@@ -1,0 +1,391 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+
+:root {
+  /* Colors - Green theme to match X5 РАЗВИТИЕ background */
+  --primary: hsl(140, 85%, 55%);
+  --primary-light: hsl(140, 85%, 65%);
+  --primary-dark: hsl(140, 85%, 45%);
+  --secondary: hsl(160, 75%, 50%);
+  --accent: hsl(180, 80%, 55%);
+  --success: hsl(140, 70%, 50%);
+  --warning: hsl(35, 95%, 55%);
+
+  /* Backgrounds - Darker green tones */
+  --bg-primary: hsl(150, 30%, 8%);
+  --bg-secondary: hsl(150, 25%, 12%);
+  --bg-card: hsla(150, 20%, 16%, 0.85);
+  --bg-overlay: hsla(150, 30%, 8%, 0.95);
+
+  /* Text colors */
+  --text-primary: hsl(0, 0%, 98%);
+  --text-secondary: hsl(140, 20%, 75%);
+  --text-muted: hsl(140, 15%, 55%);
+
+  /* Shadows & Effects - Minimalist */
+  --shadow-sm: 0 1px 3px hsla(0, 0%, 0%, 0.12);
+  --shadow-md: 0 2px 8px hsla(0, 0%, 0%, 0.15);
+  --shadow-lg: 0 4px 12px hsla(0, 0%, 0%, 0.2);
+  --shadow-glow: 0 0 0 1px hsla(140, 85%, 55%, 0.15);
+
+  /* Gradients */
+  --gradient-primary: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+  --gradient-card: linear-gradient(135deg,
+      hsla(140, 85%, 55%, 0.1) 0%,
+      hsla(160, 75%, 50%, 0.05) 100%);
+  --gradient-overlay: linear-gradient(180deg,
+      hsla(150, 30%, 8%, 0) 0%,
+      hsla(150, 30%, 8%, 0.8) 100%);
+
+  /* Spacing */
+  --space-xs: 0.5rem;
+  --space-sm: 1rem;
+  --space-md: 1.5rem;
+  --space-lg: 2rem;
+  --space-xl: 3rem;
+  --space-2xl: 4rem;
+
+  /* Border radius */
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-xl: 24px;
+
+  /* Transitions */
+  --transition-fast: 150ms cubic-bezier(0.4, 0, 0.2, 1);
+  --transition-base: 250ms cubic-bezier(0.4, 0, 0.2, 1);
+  --transition-slow: 350ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Reset & Base Styles */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', sans-serif;
+  background: var(--bg-primary);
+  color: var(--text-primary);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+}
+
+#root {
+  min-height: 100vh;
+  position: relative;
+}
+
+/* Typography */
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+h1 {
+  font-size: clamp(2.25rem, 4.5vw, 3.5rem);
+  background: var(--gradient-primary);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  margin-bottom: var(--space-sm);
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+
+h2 {
+  font-size: clamp(1.5rem, 3vw, 2rem);
+  color: var(--text-primary);
+  margin-bottom: var(--space-sm);
+}
+
+p {
+  color: var(--text-secondary);
+  font-size: clamp(1rem, 1.5vw, 1.125rem);
+}
+
+/* Animated Background */
+.animated-background {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -1;
+  overflow: hidden;
+  background-image: url('/background.jpg');
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-attachment: fixed;
+}
+
+/* Minimalist background overlay */
+.animated-background::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(180deg,
+      hsla(150, 30%, 10%, 0.75) 0%,
+      hsla(150, 30%, 8%, 0.85) 100%);
+  z-index: 1;
+}
+
+/* Removed animated overlay for cleaner minimalist look */
+.animated-background::after {
+  content: '';
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  background: transparent;
+  z-index: 2;
+}
+
+@keyframes float {
+
+  0%,
+  100% {
+    transform: translate(0, 0) scale(1);
+  }
+
+  33% {
+    transform: translate(100px, -100px) scale(1.1);
+  }
+
+  66% {
+    transform: translate(-50px, 100px) scale(0.9);
+  }
+}
+
+/* Container */
+.container {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: var(--space-xl) var(--space-md);
+}
+
+/* Portal Card - Minimalist */
+.portal-card {
+  background: hsla(150, 20%, 16%, 0.5);
+  backdrop-filter: blur(10px);
+  border-radius: var(--radius-lg);
+  padding: var(--space-xl);
+  position: relative;
+  overflow: hidden;
+  cursor: pointer;
+  transition: all var(--transition-base);
+  border: 1px solid hsla(140, 85%, 55%, 0.1);
+  box-shadow: var(--shadow-sm);
+}
+
+.portal-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: hsla(140, 85%, 55%, 0.03);
+  opacity: 0;
+  transition: opacity var(--transition-base);
+  pointer-events: none;
+}
+
+.portal-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-md);
+  border-color: hsla(140, 85%, 55%, 0.25);
+  background: hsla(150, 20%, 18%, 0.6);
+}
+
+.portal-card:hover::before {
+  opacity: 1;
+}
+
+.portal-card:active {
+  transform: translateY(-2px);
+}
+
+/* Icon styling - Minimalist */
+.portal-icon {
+  width: 56px;
+  height: 56px;
+  margin-bottom: var(--space-lg);
+  background: linear-gradient(135deg, hsla(140, 85%, 55%, 0.8) 0%, hsla(160, 75%, 50%, 0.8) 100%);
+  border-radius: var(--radius-md);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.75rem;
+  position: relative;
+  z-index: 1;
+  transition: transform var(--transition-base);
+}
+
+.portal-card:hover .portal-icon {
+  transform: scale(1.05);
+}
+
+/* Grid Layout - Minimalist spacing */
+.portal-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: var(--space-xl);
+  margin-top: var(--space-2xl);
+}
+
+/* Button */
+.btn {
+  padding: var(--space-sm) var(--space-lg);
+  border-radius: var(--radius-md);
+  font-weight: 600;
+  font-size: 1rem;
+  border: none;
+  cursor: pointer;
+  transition: all var(--transition-base);
+  position: relative;
+  overflow: hidden;
+  z-index: 1;
+}
+
+.btn-primary {
+  background: var(--gradient-primary);
+  color: white;
+  box-shadow: var(--shadow-md);
+}
+
+.btn-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-lg), var(--shadow-glow);
+}
+
+.btn-primary:active {
+  transform: translateY(0);
+}
+
+/* Header - Minimalist */
+.header {
+  text-align: center;
+  padding: var(--space-2xl) 0 var(--space-xl) 0;
+}
+
+.subtitle {
+  font-size: clamp(1rem, 2vw, 1.125rem);
+  color: var(--text-secondary);
+  margin-top: var(--space-md);
+  font-weight: 400;
+  max-width: 600px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/* Badge - Minimalist */
+.badge {
+  display: inline-block;
+  padding: var(--space-xs) var(--space-md);
+  border-radius: var(--radius-sm);
+  font-size: 0.8125rem;
+  font-weight: 500;
+  background: hsla(140, 85%, 55%, 0.08);
+  color: var(--primary);
+  border: 1px solid hsla(140, 85%, 55%, 0.15);
+  margin-top: var(--space-sm);
+}
+
+/* Animations */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.fade-in {
+  animation: fadeIn var(--transition-slow) ease-out forwards;
+}
+
+.fade-in-delay-1 {
+  animation-delay: 100ms;
+}
+
+.fade-in-delay-2 {
+  animation-delay: 200ms;
+}
+
+.fade-in-delay-3 {
+  animation-delay: 300ms;
+}
+
+.fade-in-delay-4 {
+  animation-delay: 400ms;
+}
+
+/* Footer */
+.footer {
+  text-align: center;
+  padding: var(--space-xl) 0;
+  margin-top: var(--space-2xl);
+  border-top: 1px solid hsla(0, 0%, 100%, 0.05);
+}
+
+.footer p {
+  font-size: 0.875rem;
+  color: var(--text-muted);
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .portal-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .container {
+    padding: var(--space-lg) var(--space-sm);
+  }
+}
+
+/* Scrollbar */
+::-webkit-scrollbar {
+  width: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bg-secondary);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--primary);
+  border-radius: 5px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--primary-light);
+}
+
+/* Pulse animation for background overlay */
+@keyframes pulse-subtle {
+
+  0%,
+  100% {
+    opacity: 1;
+  }
+
+  50% {
+    opacity: 0.8;
+  }
+}

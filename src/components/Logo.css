@@ -1,0 +1,159 @@
+.logo-wrapper {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    /* Чуть больше воздуха */
+    user-select: none;
+    cursor: pointer;
+}
+
+.logo-symbol {
+    width: 36px;
+    height: 36px;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    /* Небольшая коррекция для оптического центра с текстом + подстрочником */
+    margin-top: -2px;
+}
+
+.symbol-svg {
+    width: 100%;
+    height: 100%;
+    filter: drop-shadow(0 0 8px rgba(34, 197, 94, 0.3));
+    animation: symbolFloat 6s ease-in-out infinite;
+}
+
+.logo-text-content {
+    display: flex;
+    flex-direction: column;
+}
+
+.brand-title {
+    font-size: 1.75rem;
+    line-height: 1;
+    font-weight: 800;
+    margin: 0;
+    display: flex;
+    align-items: center;
+    gap: 0.3em;
+    letter-spacing: -0.03em;
+}
+
+/* Common green gradient for both words */
+.text-x5,
+.text-dev {
+    color: #22c55e;
+    background: linear-gradient(135deg, #4ef088 0%, #16a34a 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    position: relative;
+    display: inline-block;
+    filter: drop-shadow(0 2px 10px rgba(34, 197, 94, 0.2));
+}
+
+.text-x5 {
+    animation: fadeInUp 0.6s cubic-bezier(0.2, 0.8, 0.2, 1) backwards;
+    animation-delay: 0.1s;
+}
+
+.text-dev {
+    animation: fadeInUp 0.6s cubic-bezier(0.2, 0.8, 0.2, 1) backwards;
+    animation-delay: 0.2s;
+}
+
+/* Shimmer brightness */
+.text-dev::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 60%;
+    height: 100%;
+    background: linear-gradient(to right, transparent, rgba(255, 255, 255, 0.8), transparent);
+    transform: skewX(-20deg);
+    animation: shimmer 6s infinite;
+    pointer-events: none;
+    mix-blend-mode: overlay;
+}
+
+.brand-subtitle {
+    font-size: 0.75rem;
+    color: var(--text-muted);
+    margin: 2px 0 0 1px;
+    font-weight: 500;
+    letter-spacing: 0.2em;
+    /* Premium spacing */
+    text-transform: uppercase;
+    animation: slideRight 0.8s cubic-bezier(0.2, 0.8, 0.2, 1) backwards;
+    animation-delay: 0.4s;
+    opacity: 0.8;
+    font-size: 0.65rem;
+}
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px) scale(0.95);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+@keyframes slideRight {
+    from {
+        opacity: 0;
+        transform: translateX(-10px);
+    }
+
+    to {
+        opacity: 0.7;
+        transform: translateX(0);
+    }
+}
+
+@keyframes symbolFloat {
+
+    0%,
+    100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-3px);
+    }
+}
+
+@keyframes shimmer {
+
+    0%,
+    85% {
+        left: -100%;
+        opacity: 0;
+    }
+
+    90% {
+        opacity: 1;
+    }
+
+    100% {
+        left: 200%;
+        opacity: 0;
+    }
+}
+
+.path-draw {
+    stroke-dasharray: 100;
+    stroke-dashoffset: 100;
+    animation: draw 1.5s ease-out forwards;
+}
+
+@keyframes draw {
+    to {
+        stroke-dashoffset: 0;
+    }
+}
